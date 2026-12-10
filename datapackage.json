@@ -1,0 +1,169 @@
+{
+  "name": "k-12-school-shootings",
+  "title": "US K-12 school firearm incidents by year",
+  "description": "Annual incidents recorded by the K-12 School Shooting Database, 1966\u20132026. Includes gunfire, intentional brandishing and bullets hitting school property; 2026 is partial.",
+  "status": "structured",
+  "licenses": [
+    {
+      "name": "No licence stated",
+      "path": "https://k12ssdb.org/all-shootings",
+      "title": "Citation required; publisher reserves copyright. No open licence claimed."
+    }
+  ],
+  "sources": [
+    {
+      "name": "K-12 School Shooting Database \u2014 All Shootings",
+      "path": "https://k12ssdb.org/all-shootings"
+    },
+    {
+      "name": "Published annual incidents chart",
+      "path": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTbwkfi2F_njZOgW6lI6IyRmDB5t5l0d_DYo6tRefgLFcHimaWfJ6mLCubxJplTUNTJzn_u_fYx7e8h/pubchart?oid=1777221306&format=interactive"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-10"
+  },
+  "resources": [
+    {
+      "name": "annual-incidents",
+      "path": "data/annual-incidents.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1966,
+              "maximum": 2026
+            }
+          },
+          {
+            "name": "incidents",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "coverage",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "full_year",
+                "partial"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "annual-incidents-chart",
+      "title": "Recorded firearm incidents by year (2026 partial)",
+      "resources": [
+        "annual-incidents"
+      ],
+      "specType": "vega",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega/v5.json",
+        "width": 700,
+        "height": 350,
+        "padding": 10,
+        "data": [
+          {
+            "name": "table",
+            "url": "data/annual-incidents.csv",
+            "format": {
+              "type": "csv",
+              "parse": {
+                "year": "number",
+                "incidents": "number"
+              }
+            }
+          }
+        ],
+        "scales": [
+          {
+            "name": "x",
+            "type": "band",
+            "domain": {
+              "data": "table",
+              "field": "year"
+            },
+            "range": "width",
+            "padding": 0.1
+          },
+          {
+            "name": "y",
+            "type": "linear",
+            "domain": {
+              "data": "table",
+              "field": "incidents"
+            },
+            "range": "height",
+            "zero": true,
+            "nice": true
+          }
+        ],
+        "axes": [
+          {
+            "orient": "bottom",
+            "scale": "x",
+            "title": "Year (2026 partial)",
+            "labelAngle": -90,
+            "labelFontSize": 8
+          },
+          {
+            "orient": "left",
+            "scale": "y",
+            "title": "Recorded incidents"
+          }
+        ],
+        "marks": [
+          {
+            "type": "rect",
+            "from": {
+              "data": "table"
+            },
+            "encode": {
+              "enter": {
+                "x": {
+                  "scale": "x",
+                  "field": "year"
+                },
+                "width": {
+                  "scale": "x",
+                  "band": 1
+                },
+                "y": {
+                  "scale": "y",
+                  "field": "incidents"
+                },
+                "y2": {
+                  "scale": "y",
+                  "value": 0
+                },
+                "fill": {
+                  "signal": "datum.coverage === 'partial' ? '#e69f00' : '#276b8e'"
+                },
+                "tooltip": {
+                  "signal": "datum.year + ': ' + datum.incidents + ' (' + datum.coverage + ')'"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

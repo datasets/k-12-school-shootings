@@ -1,0 +1,12 @@
+{
+  "contentExclude": [
+    "archive",
+    "scripts",
+    ".github",
+    "FACT.md",
+    "AGENTS.md",
+    "package.json",
+    "package-lock.json",
+    "node_modules"
+  ]
+}
