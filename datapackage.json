@@ -73,96 +73,56 @@
       "resources": [
         "annual-incidents"
       ],
-      "specType": "vega",
+      "specType": "vega-lite",
       "spec": {
-        "$schema": "https://vega.github.io/schema/vega/v5.json",
-        "width": 700,
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
         "height": 350,
-        "padding": 10,
-        "data": [
-          {
-            "name": "table",
-            "url": "data/annual-incidents.csv",
-            "format": {
-              "type": "csv",
-              "parse": {
-                "year": "number",
-                "incidents": "number"
-              }
-            }
-          }
-        ],
-        "scales": [
-          {
-            "name": "x",
-            "type": "band",
-            "domain": {
-              "data": "table",
-              "field": "year"
-            },
-            "range": "width",
-            "padding": 0.1
-          },
-          {
-            "name": "y",
-            "type": "linear",
-            "domain": {
-              "data": "table",
-              "field": "incidents"
-            },
-            "range": "height",
-            "zero": true,
-            "nice": true
-          }
-        ],
-        "axes": [
-          {
-            "orient": "bottom",
-            "scale": "x",
+        "mark": "bar",
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "ordinal",
+            "sort": "ascending",
             "title": "Year (2026 partial)",
-            "labelAngle": -90,
-            "labelFontSize": 8
-          },
-          {
-            "orient": "left",
-            "scale": "y",
-            "title": "Recorded incidents"
-          }
-        ],
-        "marks": [
-          {
-            "type": "rect",
-            "from": {
-              "data": "table"
-            },
-            "encode": {
-              "enter": {
-                "x": {
-                  "scale": "x",
-                  "field": "year"
-                },
-                "width": {
-                  "scale": "x",
-                  "band": 1
-                },
-                "y": {
-                  "scale": "y",
-                  "field": "incidents"
-                },
-                "y2": {
-                  "scale": "y",
-                  "value": 0
-                },
-                "fill": {
-                  "signal": "datum.coverage === 'partial' ? '#e69f00' : '#276b8e'"
-                },
-                "tooltip": {
-                  "signal": "datum.year + ': ' + datum.incidents + ' (' + datum.coverage + ')'"
-                }
-              }
+            "axis": {
+              "labelAngle": -45,
+              "labelOverlap": true
             }
-          }
-        ]
+          },
+          "y": {
+            "field": "incidents",
+            "type": "quantitative",
+            "title": "Recorded incidents",
+            "scale": {
+              "zero": true
+            }
+          },
+          "color": {
+            "condition": {
+              "test": "datum.coverage === 'partial'",
+              "value": "#e69f00"
+            },
+            "value": "#111827"
+          },
+          "tooltip": [
+            {
+              "field": "year",
+              "type": "ordinal",
+              "title": "Year"
+            },
+            {
+              "field": "incidents",
+              "type": "quantitative",
+              "title": "Recorded incidents"
+            },
+            {
+              "field": "coverage",
+              "type": "nominal",
+              "title": "Coverage"
+            }
+          ]
+        }
       }
     }
   ]
