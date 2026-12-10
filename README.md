@@ -16,10 +16,10 @@ The published annual chart supplies 61 calendar-year observations. `coverage=ful
 
 ## Source and licence
 
-Required citation: **Riedman, David (2025). K-12 School Shooting Database.** Source: [All Shootings](https://k12ssdb.org/all-shootings); [research methodology](https://k12ssdb.org/methodology-1). The source states: “Use of this data must be cited with: Riedman, David (2025). K-12 School Shooting Database.” Its footer states “Copyright © 2026 K-12 School Shooting Database - All Rights Reserved.” No open licence is stated or inferred. This package records those actual terms; it does not grant an open licence to the source material. The annual counts come from the Google chart publicly embedded by the publisher, not the event-level Excel file available on request.
+Required citation: **Riedman, David (2025). K-12 School Shooting Database.** Source: [All Shootings](https://k12ssdb.org/all-shootings); [research methodology](https://k12ssdb.org/methodology-1). Its footer states “Copyright © 2026 K-12 School Shooting Database - All Rights Reserved.” No open licence is stated or inferred. This package records those actual terms; it does not grant an open licence to the source material. The annual counts come from the Google chart publicly embedded by the publisher, not the event-level Excel file available on request.
 
 ## Reproduce and upkeep
 
 Run `node scripts/build.mjs`, then `node scripts/validate-datapackage.mjs .`. The build verifies SHA-256 hashes, decodes the archived chart's JSON without executing its JavaScript, and validates all 61 unique consecutive years before writing the CSV. It uses no network access or dependencies. `archive/PROVENANCE.md` records source URLs and terms.
 
-There is no refresh schedule. A future update requires an accessible primary published chart or download, review of source terms, a new archived snapshot and independent review of the extraction, changed counts and partial-year label before publication.
+There is no refresh schedule. Run DataPressr’s `data-gate.mjs .` against the previous committed snapshot before committing any refresh. A future update requires an accessible primary published chart or download, review of source terms, a new archived snapshot and independent review of the extraction, changed counts and partial-year label before publication.
