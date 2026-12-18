@@ -69,7 +69,8 @@
   "views": [
     {
       "name": "annual-incidents-chart",
-      "title": "Recorded firearm incidents by year (2026 partial)",
+      "title": "Recorded gun incidents at US schools rose from 41 in 2015 to 353 in 2023",
+      "description": "Incidents recorded by the K-12 School Shooting Database, including gunfire, brandishing and bullets hitting school property. 2026 is partial.",
       "resources": [
         "annual-incidents"
       ],
