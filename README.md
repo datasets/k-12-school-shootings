@@ -1,4 +1,4 @@
-Annual counts of firearm incidents on US K-12 school property recorded by the [K-12 School Shooting Database](https://k12ssdb.org/all-shootings), from 1966 through partial 2026. This is a frozen snapshot retrieved on 10 December 2026, not a live feed.
+Recorded gun incidents at US schools rose from 41 in 2015 to 353 in 2023. Annual counts of firearm incidents on US K-12 school property recorded by the [K-12 School Shooting Database](https://k12ssdb.org/all-shootings), from 1966 through partial 2026. This is a frozen snapshot retrieved on 10 December 2026, not a live feed.
 
 ## What stands out
 

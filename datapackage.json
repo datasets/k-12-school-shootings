@@ -1,7 +1,7 @@
 {
   "name": "k-12-school-shootings",
   "title": "US K-12 school firearm incidents by year",
-  "description": "Annual incidents recorded by the K-12 School Shooting Database, 1966\u20132026. Includes gunfire, intentional brandishing and bullets hitting school property; 2026 is partial.",
+  "description": "Recorded gun incidents at US schools rose from 41 in 2015 to 353 in 2023. Annual incidents recorded by the K-12 School Shooting Database, 1966–2026, including gunfire, intentional brandishing and bullets hitting school property; 2026 is partial.",
   "status": "structured",
   "licenses": [
     {
@@ -12,7 +12,7 @@
   ],
   "sources": [
     {
-      "name": "K-12 School Shooting Database \u2014 All Shootings",
+      "name": "K-12 School Shooting Database — All Shootings",
       "path": "https://k12ssdb.org/all-shootings"
     },
     {
